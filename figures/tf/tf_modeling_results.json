@@ -1,0 +1,232 @@
+{
+  "Q1_EDOS_Binary": {
+    "Multinomial Naive Bayes": {
+      "Accuracy": 0.8274,
+      "Precision_Sexist": 0.7196,
+      "Recall_Sexist": 0.4768,
+      "F1_Sexist": 0.5736,
+      "F1_Macro": 0.7327,
+      "F1_Weighted": 0.8144,
+      "ROC_AUC": 0.8272,
+      "PR_AUC": 0.6758
+    },
+    "Logistic Regression (Balanced)": {
+      "Accuracy": 0.8244,
+      "Precision_Sexist": 0.6223,
+      "Recall_Sexist": 0.709,
+      "F1_Sexist": 0.6628,
+      "F1_Macro": 0.7721,
+      "F1_Weighted": 0.8281,
+      "ROC_AUC": 0.8677,
+      "PR_AUC": 0.7362
+    },
+    "Linear SVM (Calibrated)": {
+      "Accuracy": 0.8423,
+      "Precision_Sexist": 0.7905,
+      "Recall_Sexist": 0.4788,
+      "F1_Sexist": 0.5964,
+      "F1_Macro": 0.7492,
+      "F1_Weighted": 0.8276,
+      "ROC_AUC": 0.8634,
+      "PR_AUC": 0.7328
+    },
+    "Random Forest (Balanced)": {
+      "Accuracy": 0.8119,
+      "Precision_Sexist": 0.6068,
+      "Recall_Sexist": 0.645,
+      "F1_Sexist": 0.6253,
+      "F1_Macro": 0.7499,
+      "F1_Weighted": 0.8138,
+      "ROC_AUC": 0.8602,
+      "PR_AUC": 0.727
+    },
+    "MLP Neural Net (SVD+VADER)": {
+      "Accuracy": 0.8141,
+      "Precision_Sexist": 0.714,
+      "Recall_Sexist": 0.3942,
+      "F1_Sexist": 0.508,
+      "F1_Macro": 0.6967,
+      "F1_Weighted": 0.7935,
+      "ROC_AUC": 0.7882,
+      "PR_AUC": 0.6232
+    }
+  },
+  "Q1_Best_Model": "Logistic Regression (Balanced)",
+  "Q1B_EDOS_Multiclass_5Cat": {
+    "Accuracy": 0.7094,
+    "F1_Macro": 0.4331,
+    "F1_Weighted": 0.7317,
+    "Threats_Recall": 0.4157,
+    "Threats_F1": 0.3058
+  },
+  "CrossDomain_Risk_By_Forum": [
+    {
+      "forum": "marriedredpill",
+      "sexist_rate": 89.97613365155132,
+      "platform": "Reddit Subreddit"
+    },
+    {
+      "forum": "PurplePillDebate",
+      "sexist_rate": 71.11344537815127,
+      "platform": "Reddit Subreddit"
+    },
+    {
+      "forum": "askMRP",
+      "sexist_rate": 49.3844049247606,
+      "platform": "Reddit Subreddit"
+    },
+    {
+      "forum": "RedPillWomen",
+      "sexist_rate": 44.14607948442535,
+      "platform": "Reddit Subreddit"
+    },
+    {
+      "forum": "Feminism",
+      "sexist_rate": 37.25728155339806,
+      "platform": "Reddit Subreddit"
+    },
+    {
+      "forum": "ForeverAloneWomen",
+      "sexist_rate": 36.455981941309254,
+      "platform": "Reddit Subreddit"
+    },
+    {
+      "forum": "mgtow",
+      "sexist_rate": 32.92151162790697,
+      "platform": "Zenodo Forum"
+    },
+    {
+      "forum": "love_shy",
+      "sexist_rate": 31.71462829736211,
+      "platform": "Zenodo Forum"
+    },
+    {
+      "forum": "avfm",
+      "sexist_rate": 29.45973496432212,
+      "platform": "Zenodo Forum"
+    },
+    {
+      "forum": "TheBluePill",
+      "sexist_rate": 25.806451612903224,
+      "platform": "Reddit Subreddit"
+    },
+    {
+      "forum": "incels",
+      "sexist_rate": 25.575928537846732,
+      "platform": "Zenodo Forum"
+    },
+    {
+      "forum": "theredpillrebooted",
+      "sexist_rate": 21.62162162162162,
+      "platform": "Reddit Subreddit"
+    },
+    {
+      "forum": "red_pill_talk",
+      "sexist_rate": 20.751633986928105,
+      "platform": "Zenodo Forum"
+    },
+    {
+      "forum": "RedPillWives",
+      "sexist_rate": 20.61742006615215,
+      "platform": "Reddit Subreddit"
+    },
+    {
+      "forum": "rooshv",
+      "sexist_rate": 20.318021201413426,
+      "platform": "Zenodo Forum"
+    },
+    {
+      "forum": "the_attraction",
+      "sexist_rate": 15.912636505460217,
+      "platform": "Zenodo Forum"
+    },
+    {
+      "forum": "pua_forum",
+      "sexist_rate": 13.140311804008908,
+      "platform": "Zenodo Forum"
+    }
+  ],
+  "Q2_Spiraling_Users_Count": 388,
+  "Q2_Escalation_Rate": 0.4794,
+  "Q2_Spiraling_Models": {
+    "Logistic Regression": {
+      "CV_Accuracy": 0.6391,
+      "CV_F1_Macro": 0.6367,
+      "CV_ROC_AUC": 0.6993,
+      "Test_Accuracy": 0.7423,
+      "Test_F1_Macro": 0.7368,
+      "Test_ROC_AUC": 0.7468
+    },
+    "Random Forest": {
+      "CV_Accuracy": 0.6288,
+      "CV_F1_Macro": 0.6265,
+      "CV_ROC_AUC": 0.6644,
+      "Test_Accuracy": 0.6701,
+      "Test_F1_Macro": 0.6684,
+      "Test_ROC_AUC": 0.7127
+    },
+    "HistGradientBoosting": {
+      "CV_Accuracy": 0.6315,
+      "CV_F1_Macro": 0.6281,
+      "CV_ROC_AUC": 0.6683,
+      "Test_Accuracy": 0.6598,
+      "Test_F1_Macro": 0.6585,
+      "Test_ROC_AUC": 0.7033
+    },
+    "MLP Neural Network": {
+      "CV_Accuracy": 0.6057,
+      "CV_F1_Macro": 0.6033,
+      "CV_ROC_AUC": 0.6302,
+      "Test_Accuracy": 0.6289,
+      "Test_F1_Macro": 0.6269,
+      "Test_ROC_AUC": 0.6441
+    }
+  },
+  "Q2_Top_Feature_Importances": {
+    "early_edos_prob_max": 0.1431,
+    "early_edos_prob_mean": 0.1399,
+    "early_neg_max": 0.1176,
+    "early_neg_mean": 0.1055,
+    "early_edos_prob_slope": 0.1034,
+    "early_neg_slope": 0.0958
+  },
+  "Q3_Ideology_Models": {
+    "Multinomial Naive Bayes": {
+      "Accuracy": 0.7558,
+      "F1_Macro": 0.7093,
+      "F1_Weighted": 0.7447
+    },
+    "Logistic Regression (Balanced)": {
+      "Accuracy": 0.7458,
+      "F1_Macro": 0.7259,
+      "F1_Weighted": 0.7481
+    },
+    "Linear SVM (Balanced)": {
+      "Accuracy": 0.7499,
+      "F1_Macro": 0.7254,
+      "F1_Weighted": 0.7503
+    },
+    "Random Forest (Balanced)": {
+      "Accuracy": 0.636,
+      "F1_Macro": 0.6249,
+      "F1_Weighted": 0.6408
+    }
+  },
+  "Q3_Top_Extracted_Incel_Terms": [
+    "chad",
+    "foids",
+    "chads",
+    "fs",
+    "jfl",
+    "ls",
+    "dsr",
+    "cucks",
+    "shy",
+    "tbh",
+    "cope",
+    "good looking",
+    "site",
+    "love shy",
+    "curries"
+  ]
+}

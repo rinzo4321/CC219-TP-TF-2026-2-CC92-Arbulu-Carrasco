@@ -1,60 +1,67 @@
-# Detección de Trayectorias de Radicalización en Línea y Evaluación Predictiva de Riesgo en Comunidades Incel
+# Detección de Trayectorias de Radicalización en Línea, Extracción de Criptolecto y Evaluación Predictiva de Riesgo en Comunidades Incel
 
-**Curso:** CC219 - Aplicaciones de Data Science (2026-02)  
+**Curso:** CC219 – Aplicaciones de Data Science (2026-02)  
 **Sección:** CC92  
-**Repositorio:** `CC219-TP-TF-2026-2-CC92`
+**Repositorio:** `CC219-TP-TF-2026-2-CC92-Arbulu-Carrasco`
 
 ---
 
 ## 1. Objetivo del Trabajo
-El objetivo general de este proyecto es diseñar, implementar y evaluar un pipeline de Ciencia de Datos basado en Minería de Textos y Procesamiento de Lenguaje Natural (NLP longitudinal) para analizar la propagación del discurso de odio, cuantificar la presencia de neologismos y jerga propia de la subcultura incel, y predecir trayectorias de radicalización extrema (*"spiraling"*) orientadas a la evaluación temprana de riesgos de violencia dirigida.
+Diseñar, entrenar y evaluar un pipeline integral de Ciencia de Datos basado en Minería de Textos, Procesamiento de Lenguaje Natural (NLP longitudinal), aprendizaje automático supervisado y *Explainable AI (XAI)* para analizar la propagación del discurso de odio misógino, extraer automáticamente el criptolecto de comunidades incel y predecir trayectorias de radicalización progresiva (*"spiraling"*) orientadas a la evaluación temprana de riesgos.
 
-### Preguntas Analíticas de Clasificación y Predicción:
-1. **Pregunta 1 (Clasificación de Nivel de Riesgo Ideológico):** ¿Es posible clasificar publicaciones en tres niveles de riesgo (Nivel 0: Bajo/Cotidiano, Nivel 1: Moderado/Ideológico, Nivel 2: Alto Riesgo/Violencia Extrema) mediante representaciones textuales y análisis léxico-semántico?
-2. **Pregunta 2 (Predicción Longitudinal de Escalamiento / "Spiraling"):** ¿Se puede predecir mediante el historial temporal de mensajes de un usuario si este escalará hacia un discurso de alta toxicidad o violencia en sus siguientes intervenciones?
-3. **Pregunta 3 (Identificación y Clasificación de Neologismos y Marcadores de Fijación):** ¿Es posible identificar y aislar automáticamente los términos criptolécticos (*blackpill, looksmaxxing, foid, going ER*) frente al vocabulario estándar?
+### Preguntas de Clasificación y Predicción Respondidas:
+1. **Pregunta 1 (Clasificación de Misoginia y Amenazas con Ground Truth Humano):** Clasificación binaria y multiclase de severidad (incluyendo *1. threats, plans to harm and incitement*) sobre el corpus oficial EDOS (SemEval-2023 Task 10), más transferencia *cross-domain* hacia los 8 foros de la manosfera y 9 subreddits de Reddit.
+2. **Pregunta 2 (Predicción Longitudinal de Escalamiento / "Spiraling"):** Predicción a nivel de usuario (cohorte de 388 usuarios activos con ≥ 6 publicaciones) usando únicamente la primera mitad de su historial para anticipar si escalará a hostilidad crítica en la segunda mitad.
+3. **Pregunta 3 (Clasificación Ideológica y Extracción Automática de Criptolecto):** Clasificación multiclase entre *Incels/Blackpill*, *Red Pill/MGTOW/PUA* y *Comunidades Contraste* (*TheBluePill*, *Feminism*, *ForeverAloneWomen*), aislando automáticamente mediante XAI los neologismos más discriminativos.
 
 ---
 
 ## 2. Alumnos Participantes
-* Integrante 1: Carrasco Betancourt, Chris - U202314934 
-* Integrante 2: Arbulú Dávila, Renzo Fabián - U202323115
+* **Arbulú** — [Completar Nombres y Código de Alumno]
+* **Carrasco** — [Completar Nombres y Código de Alumno]
 
 ---
 
-## 3. Estructura del Repositorio
+## 3. Breve Descripción de los Datasets (37,082 publicaciones consolidadas)
+El estudio integra **tres fuentes académicas complementarias** de texto no estructurado y semiestructurado:
+1. **Zenodo Manosphere (Ribeiro et al., ICWSM 2021 — DOI: `10.5281/zenodo.4007913`):** 10,118 publicaciones válidas de 3,129 usuarios únicos en los **8 foros** (`incels`, `red_pill_talk`, `love_shy`, `mgtow`, `avfm`, `pua_forum`, `rooshv`, `the_attraction`).
+2. **EDOS — SemEval-2023 Task 10 (Kirk et al., ACL 2023 — `rewire-online/edos`):** 19,897 publicaciones de Reddit y Gab con **etiquetas humanas expertas** (binaria sexista/no sexista y 5 categorías incluyendo amenazas e incitación al daño).
+3. **Reddit Pill Ideologies (Hugging Face — `steamcyclone/Pill_Ideologies-Post_Titles`):** 7,067 publicaciones de 9 subreddits de ideologías *pill* y contracomunidades (`marriedredpill`, `askMRP`, `PurplePillDebate`, `TheBluePill`, `Feminism`, `ForeverAloneWomen`, etc.).
+
+---
+
+## 4. Estructura del Repositorio
 ```text
 CC219-TP-TF-2026-2-CC92/
 ├── data/
-│   ├── samples/                     # Muestra original de hilos y foros
-│   ├── samples.zip                  # Archivo comprimido del corpus base
-│   └── incels_processed_dataset.csv # Dataset final limpio y normalizado con variables analíticas
+│   ├── samples/                          # 8 foros originales de Zenodo
+│   ├── external/                         # EDOS SemEval-2023 + Reddit Pill Ideologies + VADER
+│   ├── manosphere_8forums_processed.csv  # Dataset limpio de 8 foros + scores EDOS
+│   ├── edos_processed.csv                # Dataset EDOS preprocesado
+│   ├── reddit_pills_processed.csv        # Dataset Reddit Pill Ideologies preprocesado
+│   └── user_spiraling_features.csv       # Dataset longitudinal a nivel de usuario (Q2)
 ├── code/
-│   ├── 01_eda_preprocessing.py      # Pipeline de carga, limpieza, EDA y generación de gráficos
-│   ├── 02_model_baseline_proposal.py# Evaluación empírica de baselines para propuesta de modelización
-│   ├── 03_colab_large_scale_pipeline.ipynb # Pipeline escalable para Google Colab (100k+ posts con GPU)
-│   └── generate_report_docx.py      # Generador automatizado del informe oficial en .docx
-├── figures/                         # Gráficos generados para el informe
-│   ├── 01_distribucion_niveles_riesgo.png
-│   ├── 02_top_neologismos_incel.png
-│   ├── 03_distribucion_sentimiento.png
-│   ├── 04_espiral_radicalizacion_longitudinal.png
-│   └── baseline_results.json
+│   ├── 01_tf_data_consolidation_eda.py   # Consolidación multifuente, limpieza, VADER y EDA (5 figuras)
+│   ├── 02_tf_modeling_experiments.py     # Modelización completa Q1, Q2, Q3 y XAI (5 figuras + modelos)
+│   ├── 03_colab_large_scale_pipeline.ipynb # Notebook GPU para escalar HateBERT a 100k+ registros
+│   ├── 05_streamlit_dashboard.py         # Interfaz gráfica (GUI) interactiva con XAI en vivo
+│   └── generate_tf_report_docx.py        # Generador del Informe Final (.docx)
+├── models/                               # Modelos serializados (.joblib) para la GUI
+├── figures/tf/                           # 10 figuras de alta resolución (300 DPI) + métricas JSON
 └── README.md
+```
+
+### Cómo ejecutar la Interfaz Gráfica (GUI) en Streamlit:
+```bash
+streamlit run code/05_streamlit_dashboard.py
 ```
 
 ---
 
-## 4. Descripción del Dataset
-* **Origen:** Corpus académico derivado de la investigación *"The Evolution of the Manosphere Across the Web"* (Ribeiro et al., ICWSM 2021, AAAI), alojado formalmente en Zenodo (DOI: [10.5281/zenodo.4007913](https://doi.org/10.5281/zenodo.4007913)).
-* **Volumen:** 4,407 publicaciones válidas analizadas tras filtrado de calidad y normalización, provenientes de 1,166 usuarios únicos en comunidades representativas (*incels.co*, *love-shy*, *red_pill_talk*).
-* **Campos clave:** `author`, `date_post`, `text_post`, `thread`, `forum`, `clean_text`, `sentiment_compound`, `slang_count`, `risk_level`.
+## 5. Conclusiones
+Se aplicaron técnicas de Minería de Textos, NLP longitudinal, aprendizaje automático supervisado (Multinomial NB, Logistic Regression balanceada, Linear SVM calibrado, Random Forest, HistGradientBoosting y MLP sobre embeddings TruncatedSVD+VADER) y *Explainable AI* sobre 37,082 publicaciones de tres fuentes académicas. En la detección binaria de misoginia y odio (Test oficial EDOS), **Logistic Regression balanceada** sobre TF-IDF Word+Char alcanzó **82.44% de Accuracy, 77.21% de F1-Macro y 0.8677 de ROC-AUC** (con 70.90% de Recall sobre la clase positiva), mientras que **Linear SVM** alcanzó **84.23% de Accuracy**. En la predicción longitudinal de *spiraling* (388 usuarios activos), **Logistic Regression** logró **74.23% de Accuracy y 0.7468 de ROC-AUC** en prueba, demostrando que las señales tempranas de hostilidad y su pendiente temporal anticipan el escalamiento futuro. En la clasificación ideológica (Q3), **Linear SVM balanceado** alcanzó **74.99% de Accuracy y 72.54% de F1-Macro** (y **Logistic Regression balanceada** 72.59% de F1-Macro), extrayendo automáticamente neologismos clave del criptolecto incel. La principal limitación se observó en la discriminación multiclase fina de amenazas explícitas (41.57% Recall), lo que orienta el trabajo futuro hacia el fine-tuning con GPU de modelos Transformers especializados como **HateBERT** y **DeBERTa-v3** acoplados a redes secuenciales BiLSTM.
 
 ---
 
-## 5. Conclusiones Preliminares (Hito 1 - Trabajo Parcial)
-1. **Endogamia y Neologismos:** El análisis exploratorio revela una fuerte presencia de términos especializados propios de la comunidad (*chad, foids, cope, blackpill, looksmaxxing*), los cuales concentran la carga semántica de deshumanización y suelen eludir filtros de moderación convencionales.
-2. **Trayectoria Longitudinal ("Spiraling"):** El seguimiento secuencial de usuarios activos (con más de 10 mensajes) evidencia un patrón dinámico de radicalización donde la adopción de jerga ideológica precede a picos de sentimiento altamente negativo y lenguaje fatalista.
-3. **Viabilidad de Modelado:** Los experimentos baseline arrojaron un rendimiento sólido con **Logistic Regression Balanceada (78.22% Accuracy, 78.11% F1-Weighted)** y **Random Forest (78.04% Accuracy)** utilizando representaciones TF-IDF, estableciendo una base rigurosa para la incorporación de modelos Transformers preentrenados (HateBERT) en el Trabajo Final.
-
----
+## 6. Licencia
+Este proyecto se distribuye bajo la licencia **MIT License** para el código fuente desarrollado y **Creative Commons Attribution 4.0 International (CC-BY-4.0)** para los datos derivados con fines estrictamente académicos y de investigación.

@@ -1,0 +1,80 @@
+{
+  "total_records": 37082,
+  "manosphere_8forums": {
+    "rows": 10118,
+    "unique_authors": 3129,
+    "forums": {
+      "rooshv": 2264,
+      "incels": 2127,
+      "love_shy": 1668,
+      "mgtow": 1376,
+      "avfm": 981,
+      "the_attraction": 641,
+      "red_pill_talk": 612,
+      "pua_forum": 449
+    },
+    "authors_ge_5_posts": 486,
+    "authors_ge_10_posts": 184,
+    "mean_word_count": 89.25,
+    "mean_sentiment_compound": 0.127,
+    "pct_with_slang": 14.37
+  },
+  "edos_semeval2023": {
+    "rows": 19897,
+    "label_sexist": {
+      "not sexist": 15049,
+      "sexist": 4848
+    },
+    "label_category": {
+      "none": 15049,
+      "2. derogation": 2270,
+      "3. animosity": 1661,
+      "4. prejudiced discussions": 475,
+      "1. threats, plans to harm and incitement": 442
+    },
+    "splits": {
+      "train": 13925,
+      "test": 3981,
+      "dev": 1991
+    }
+  },
+  "reddit_pills": {
+    "rows": 7067,
+    "subreddits": {
+      "TheBluePill": 961,
+      "PurplePillDebate": 952,
+      "RedPillWomen": 931,
+      "RedPillWives": 907,
+      "ForeverAloneWomen": 886,
+      "marriedredpill": 838,
+      "Feminism": 824,
+      "askMRP": 731,
+      "theredpillrebooted": 37
+    },
+    "ideology_groups": {
+      "Red Pill (Female-oriented)": 1838,
+      "Red Pill (Manosphere)": 1606,
+      "Anti-Manosphere / Satire": 961,
+      "Debate (Purple Pill)": 952,
+      "Aislamiento (Contrast)": 886,
+      "Anti-Manosphere / Contrast": 824
+    }
+  },
+  "top_15_neologisms": {
+    "incel": 440,
+    "chad": 308,
+    "incels": 180,
+    "alpha": 170,
+    "mgtow": 169,
+    "foids": 158,
+    "beta": 122,
+    "chads": 122,
+    "cope": 110,
+    "cucks": 72,
+    "foid": 63,
+    "cuck": 62,
+    "hypergamy": 60,
+    "normies": 51,
+    "manosphere": 41
+  }
+}
